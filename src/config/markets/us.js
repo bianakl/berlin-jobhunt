@@ -6,6 +6,7 @@ export default {
   pageTitle: 'Scout USA — Job Hunt HQ',
   cityLabel: 'US',
   currencySymbol: '$',
+  currencyCode: 'USD',
   defaultLocation: '',
   locationPlaceholder: 'San Francisco (Hybrid)',
   preferredLocationsPlaceholder: 'San Francisco, Remote',

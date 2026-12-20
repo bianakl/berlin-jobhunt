@@ -401,7 +401,7 @@ export default function JobModal({ job, defaults = {}, companies, profile, onNee
 
                   <Field label={t('job_salary_label')}>
                     <input
-                      placeholder={t('job_salary_placeholder')}
+                      placeholder={t('job_salary_placeholder', { currency: market.currencyCode })}
                       value={form.salary}
                       onChange={(e) => set('salary', e.target.value)}
                       style={inputStyle}

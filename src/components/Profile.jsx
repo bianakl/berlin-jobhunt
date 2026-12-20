@@ -576,7 +576,7 @@ export default function Profile({ profile, onUpdate, dark, onToggleDark, syncUse
           {!marketValue && !marketLoading && (
             <div className="rounded-xl border-2 border-dashed p-6 text-center" style={{ borderColor: 'rgba(99,102,241,0.15)' }}>
               <TrendingUp size={24} style={{ color: 'var(--border)', margin: '0 auto 8px' }} />
-              <p className="text-xs" style={{ color: 'var(--text-4)' }}>{t('profile_market_empty')}</p>
+              <p className="text-xs" style={{ color: 'var(--text-4)' }}>{t('profile_market_empty', { city: market.cityLabel })}</p>
             </div>
           )}
         </div>
@@ -587,7 +587,7 @@ export default function Profile({ profile, onUpdate, dark, onToggleDark, syncUse
           <div className="rounded-xl border p-5" style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}>
             <h2 className="text-sm font-semibold mb-4" style={{ color: 'var(--text-1)' }}>{t('profile_salary')}</h2>
             <div className="flex flex-col gap-3">
-              <Field label={t('profile_salary_min')}>
+              <Field label={t('profile_salary_min', { currency: market.currencySymbol })}>
                 <input
                   type="number"
                   min="0"
@@ -600,7 +600,7 @@ export default function Profile({ profile, onUpdate, dark, onToggleDark, syncUse
                   onBlur={(e) => (e.currentTarget.style.borderColor = 'var(--border-2)')}
                 />
               </Field>
-              <Field label={t('profile_salary_max')}>
+              <Field label={t('profile_salary_max', { currency: market.currencySymbol })}>
                 <input
                   type="number"
                   min="0"

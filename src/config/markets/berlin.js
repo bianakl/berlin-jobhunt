@@ -6,6 +6,7 @@ export default {
   pageTitle: 'Scout Berlin — Job Hunt HQ',
   cityLabel: 'Berlin',
   currencySymbol: '€',
+  currencyCode: 'EUR',
   defaultLocation: 'Berlin',
   locationPlaceholder: 'Berlin (Hybrid)',
   preferredLocationsPlaceholder: 'Berlin, Remote',

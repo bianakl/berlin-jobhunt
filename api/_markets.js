@@ -87,6 +87,11 @@ const MARKET_LABEL = {
   us: 'the US',
 };
 
+const MARKET_CURRENCY_SYMBOL = {
+  berlin: '€',
+  us: '$',
+};
+
 const MARKET_ADVISOR_FRAMING = {
   berlin: 'European tech product management',
   us: 'US tech product management',
@@ -117,6 +122,7 @@ export function getMarket(market) {
     id,
     salaryContext: MARKET_SALARY_CONTEXT[id],
     label: MARKET_LABEL[id],
+    currencySymbol: MARKET_CURRENCY_SYMBOL[id],
     advisorFraming: MARKET_ADVISOR_FRAMING[id],
     locationRule: MARKET_LOCATION_RULE[id],
     personaLocation: MARKET_PERSONA_LOCATION[id],
