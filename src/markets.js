@@ -9,6 +9,9 @@ export const MARKETS = Object.fromEntries(
   Object.entries(modules).map(([path, mod]) => {
     const id = path.split('/').at(-2);
     const market = mod.default;
+    if (!/^[a-z0-9-]+$/.test(id)) {
+      throw new Error(`markets/${id}: folder names must be lowercase letters, digits or dashes (it becomes the URL path).`);
+    }
     if (market.id !== id) {
       throw new Error(`markets/${id}/config.js has id "${market.id}" — it must match its folder name "${id}".`);
     }
