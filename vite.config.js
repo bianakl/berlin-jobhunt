@@ -34,6 +34,11 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          // Take over open tabs as soon as a new build installs and drop old
+          // precaches, so a stale copy can't keep serving after a deploy.
+          skipWaiting: true,
+          clientsClaim: true,
+          cleanupOutdatedCaches: true,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
           runtimeCaching: [
             {

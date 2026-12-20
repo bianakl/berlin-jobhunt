@@ -14,7 +14,13 @@ registerSW({
   immediate: true,
   onRegisteredSW(_url, registration) {
     if (!registration) return;
-    setInterval(() => registration.update(), 60 * 60 * 1000);
+    // Check on every load and whenever the tab comes back into view, not
+    // only hourly, so a deploy is picked up on the next visit.
+    registration.update().catch(() => {});
+    setInterval(() => registration.update().catch(() => {}), 60 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') registration.update().catch(() => {});
+    });
   },
   onNeedRefresh() {
     window.location.reload();
