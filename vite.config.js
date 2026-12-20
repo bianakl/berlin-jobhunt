@@ -1,16 +1,10 @@
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
-import berlinMarket from './src/config/markets/berlin.js';
-import usMarket from './src/config/markets/us.js';
 
-export default defineConfig(({ mode }) => {
-  // loadEnv reads .env / .env.local / .env.[mode] the same way the client's
-  // import.meta.env does (process.env still wins, e.g. on Vercel), so the PWA
-  // manifest and the app always agree on the market.
-  const env = loadEnv(mode, process.cwd(), 'VITE_');
-  const market = (env.VITE_MARKET || 'berlin').toLowerCase() === 'us' ? usMarket : berlinMarket;
-
+// One build serves every market (chosen at runtime from the URL path, see
+// src/config/market.js), so the PWA manifest is market-neutral.
+export default defineConfig(() => {
   return {
     plugins: [
       react(),
@@ -19,9 +13,9 @@ export default defineConfig(({ mode }) => {
         injectRegister: false,
         includeAssets: ['scout-icon.svg', 'apple-touch-icon.png'],
         manifest: {
-          name: market.brandName,
-          short_name: market.shortName,
-          description: market.pwaDescription,
+          name: 'Scout — Job Hunt HQ',
+          short_name: 'Scout',
+          description: 'Your job hunt headquarters',
           theme_color: '#0d9488',
           background_color: '#0a1f1e',
           display: 'standalone',

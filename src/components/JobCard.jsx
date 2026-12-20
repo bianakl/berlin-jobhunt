@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { authHeader } from '../lib/authHeader';
 import { MoreHorizontal, ExternalLink, Pencil, Clock, CalendarClock, AlertCircle, Banknote, ChevronRight, TrendingUp, Loader2, MessageSquare } from 'lucide-react';
 import { STAGES } from '../data/seed';
-import market from '../config/market';
+import market, { marketKey } from '../config/market';
 import { CompatRing } from './Dashboard';
 
 function compatScore(compatibility) {
@@ -29,7 +29,7 @@ function formatFollowUp(dateStr) {
 }
 
 function salaryEstCacheKey(title, company) {
-  return `salary-est::${(title || '').toLowerCase()}::${(company || '').toLowerCase()}`;
+  return marketKey(`salary-est::${(title || '').toLowerCase()}::${(company || '').toLowerCase()}`);
 }
 
 async function fetchSalaryEst(title, company) {

@@ -2,7 +2,7 @@ import { useState, useRef, useContext } from 'react';
 import { authHeader } from '../lib/authHeader';
 import { User, Plus, X, Save, Upload, Key, Sparkles, Loader2, CheckCircle, TrendingUp, RefreshCw, Trash2, Sun, Moon, Cloud, LogOut } from 'lucide-react';
 import { INDUSTRIES } from '../data/seed';
-import market from '../config/market';
+import market, { marketKey } from '../config/market';
 import { LanguageContext, useT } from '../lib/LanguageContext';
 
 const inputStyle = {
@@ -40,7 +40,7 @@ export default function Profile({ profile, onUpdate, dark, onToggleDark, syncUse
 
   // Market value state
   const [marketValue, setMarketValue] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('scout-market-value') || 'null'); } catch { return null; }
+    try { return JSON.parse(localStorage.getItem(marketKey('scout-market-value')) || 'null'); } catch { return null; }
   });
   const [marketLoading, setMarketLoading] = useState(false);
   const [marketError, setMarketError] = useState('');
@@ -121,7 +121,7 @@ export default function Profile({ profile, onUpdate, dark, onToggleDark, syncUse
       if (data.error) { setMarketError(data.error); }
       else {
         setMarketValue(data);
-        localStorage.setItem('scout-market-value', JSON.stringify(data));
+        localStorage.setItem(marketKey('scout-market-value'), JSON.stringify(data));
       }
     } catch (err) {
       setMarketError(err.message);

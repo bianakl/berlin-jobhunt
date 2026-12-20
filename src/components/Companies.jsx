@@ -6,7 +6,7 @@ import {
   FileText, Copy, Check,
 } from 'lucide-react';
 import { STAGES, ROLES } from '../data/seed';
-import market from '../config/market';
+import market, { marketKey } from '../config/market';
 import { useT } from '../lib/LanguageContext';
 
 const DEFAULT_ROLE = ROLES[0];
@@ -590,7 +590,7 @@ function CompanyRow({ company, companyJobs, isExpanded, onToggle, onEdit, onDele
     if (!cvText) { setAnalyses((a) => ({ ...a, [pos.id]: { error: 'Upload your CV in the Profile tab first.' } })); return; }
     setAnalyses((a) => ({ ...a, [pos.id]: { loading: true } }));
     try {
-      const profile = JSON.parse(localStorage.getItem('scout-profile-v4') || '{}');
+      const profile = JSON.parse(localStorage.getItem(marketKey('scout-profile-v4')) || '{}');
       const skills = profile.skills || [];
       const res = await fetch('/api/analyze-job', {
         method: 'POST',
@@ -610,7 +610,7 @@ function CompanyRow({ company, companyJobs, isExpanded, onToggle, onEdit, onDele
     if (!cvText) { setCoverLetters((cl) => ({ ...cl, [pos.id]: { error: 'Upload your CV in the Profile tab first.' } })); return; }
     setCoverLetters((cl) => ({ ...cl, [pos.id]: { loading: true } }));
     try {
-      const profile = JSON.parse(localStorage.getItem('scout-profile-v4') || '{}');
+      const profile = JSON.parse(localStorage.getItem(marketKey('scout-profile-v4')) || '{}');
       const res = await fetch('/api/cover-letter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
