@@ -42,7 +42,7 @@ export default async function handler(req, res) {
 
   const cv = cvText.slice(0, 6000);
   const snippet = (jobSnippet || '').slice(0, 1500);
-  const { personaLocation } = getMarket(market);
+  const { personaLocation } = await getMarket(market);
 
   const client = new Anthropic({ apiKey });
 

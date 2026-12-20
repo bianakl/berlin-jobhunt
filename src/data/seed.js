@@ -1,6 +1,4 @@
 import market from '../config/market';
-import berlinCompanies from './companies/berlin';
-import usCompanies from './companies/us';
 
 export const ROLES = [
   {
@@ -58,9 +56,7 @@ export const INDUSTRIES = [
 
 export const COMPANY_SIZES = ['1–10', '11–50', '51–200', '201–500', '500–1000', '1000+'];
 
-const _seedCompanies = market.id === 'us' ? usCompanies : berlinCompanies;
-
-export const seedCompanies = _seedCompanies.map((c) => ({
+export const seedCompanies = market.companies.map((c) => ({
   linkedinUrl: '',
   connections: '',
   referral: false,
@@ -70,7 +66,7 @@ export const seedCompanies = _seedCompanies.map((c) => ({
 }));
 
 // Sanitized version for new users — no personal notes, favorites, or tracking data
-export const starterPackCompanies = _seedCompanies.map((c) => ({
+export const starterPackCompanies = market.companies.map((c) => ({
   id: c.id,
   name: c.name,
   website: c.website || '',
