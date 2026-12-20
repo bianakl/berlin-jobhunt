@@ -291,9 +291,12 @@ export default function App() {
   }, [setAchievements, triggerSync]);
 
   const handleSyncRequest = async (email) => {
+    // Come back to the same market ("/us" stays on US). Supabase only honours
+    // this if it matches its Redirect URLs allow-list; otherwise it sends the
+    // user to the Site URL (production Berlin).
     const redirectTo = window.location.hostname === 'localhost'
       ? 'https://berlin-jobhunt.vercel.app'
-      : window.location.origin;
+      : window.location.origin + window.location.pathname;
     await supabase.auth.signInWithOtp({
       email,
       options: { emailRedirectTo: redirectTo },
