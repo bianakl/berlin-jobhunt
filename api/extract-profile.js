@@ -41,7 +41,7 @@ export default async function handler(req, res) {
   if (!cvText && !cvBase64) return res.status(400).json({ error: 'No CV content provided.' });
   if (cvBase64 && cvBase64.length > 10 * 1024 * 1024) return res.status(400).json({ error: 'PDF too large.' });
 
-  const { exampleLocation } = getMarket(market);
+  const { exampleLocation } = await getMarket(market);
 
   const client = new Anthropic({ apiKey });
 

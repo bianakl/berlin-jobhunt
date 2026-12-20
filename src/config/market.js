@@ -1,16 +1,17 @@
-import berlin from './markets/berlin';
-import us from './markets/us';
+import { MARKETS, DEFAULT_MARKET_ID } from '../markets';
 
 // One deployment serves every market. The market comes from the first URL
 // path segment ("/us" → US); anything else, including "/", is Berlin.
 // Switching market is a full page load (see MARKET_LIST / marketPath), so
 // every module can keep reading this as a plain constant.
-export const DEFAULT_MARKET_ID = 'berlin';
+export { DEFAULT_MARKET_ID };
 
-const MARKETS = { berlin, us };
-
-// Order shown in the market switcher.
-export const MARKET_LIST = [berlin, us];
+// Order shown in the market switcher: the default market first, then the
+// rest alphabetically by folder name. Every folder under /markets shows up.
+export const MARKET_LIST = [
+  MARKETS[DEFAULT_MARKET_ID],
+  ...Object.keys(MARKETS).sort().filter((id) => id !== DEFAULT_MARKET_ID).map((id) => MARKETS[id]),
+];
 
 export function marketPath(id) {
   return id === DEFAULT_MARKET_ID ? '/' : `/${id}`;

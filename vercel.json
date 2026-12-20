@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "api/*.js": { "includeFiles": "markets/*/ai.js" }
+  },
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ],

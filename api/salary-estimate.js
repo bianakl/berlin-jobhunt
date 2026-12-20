@@ -41,7 +41,7 @@ export default async function handler(req, res) {
   if (!cvText) return res.status(400).json({ error: 'Missing cvText.' });
   if (cvText.length > 50000) return res.status(400).json({ error: 'CV text too large.' });
 
-  const { salaryContext, label: marketLabel, advisorFraming, currencySymbol } = getMarket(market);
+  const { salaryContext, label: marketLabel, advisorFraming, currencySymbol } = await getMarket(market);
 
   const client = new Anthropic({ apiKey });
 

@@ -584,7 +584,7 @@ export const translations = {
   },
 };
 
-// Per-market wording (src/config/markets/*.js `copy`) wins over the shared
+// Per-market wording (markets/<id>/config.js `copy`) wins over the shared
 // strings, for sentences where substituting {city} alone reads wrong
 // ("Moving to US", "Deine Berlin Jobsuche").
 const overrides = market.copy || {};

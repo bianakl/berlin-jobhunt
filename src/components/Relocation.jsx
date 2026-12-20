@@ -1,12 +1,10 @@
 import { useState, useContext } from 'react';
 import { Stamp, MapPin, HeartPulse, Landmark, KeyRound, Receipt, GraduationCap, Fingerprint, ExternalLink, Check } from 'lucide-react';
-import berlinRelocationTopics from '../data/relocation/berlin';
-import usRelocationTopics from '../data/relocation/us';
 import market from '../config/market';
 import { LanguageContext, useT } from '../lib/LanguageContext';
 
 const ICONS = { Stamp, MapPin, HeartPulse, Landmark, KeyRound, Receipt, GraduationCap, Fingerprint };
-const relocationTopics = market.id === 'us' ? usRelocationTopics : berlinRelocationTopics;
+const relocationTopics = market.relocation;
 
 export default function Relocation() {
   const t = useT();
