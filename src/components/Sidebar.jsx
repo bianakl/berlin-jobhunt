@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { LayoutDashboard, Kanban, Building2, Compass, User, Plus, Sun, Moon } from 'lucide-react';
 import { STAGES } from '../data/seed';
 import market from '../config/market';
+import MarketSwitcher from './MarketSwitcher';
 import { useT } from '../lib/LanguageContext';
 
 const MILESTONES = [5, 10, 20, 50];
@@ -52,12 +53,7 @@ export default function Sidebar({ activeView, onNavigate, onAddJob, streak, achi
               S
             </div>
             <span className="font-semibold text-sm tracking-tight" style={{ color: 'var(--text-1)' }}>Scout</span>
-            <span
-              className="text-[10px] font-medium px-1.5 py-0.5 rounded"
-              style={{ background: 'var(--accent-faint)', color: 'var(--accent)', border: '1px solid var(--accent-muted)' }}
-            >
-              {market.cityLabel}
-            </span>
+            <MarketSwitcher />
           </div>
           <a href="/hire" target="_blank" rel="noreferrer" className="text-[10px] mt-1 ml-9 hover:underline" style={{ color: 'var(--text-4)', textDecoration: 'none' }}>made with ❤️ by Biana</a>
         </div>

@@ -327,3 +327,23 @@ test.describe('No console errors', () => {
     expect(errors).toHaveLength(0);
   });
 });
+
+// ─────────────────────────────────────────────
+// Markets: one deployment, market chosen by URL path
+// ─────────────────────────────────────────────
+test.describe('Markets', () => {
+  test('/ serves Berlin and /us serves the US market', async ({ page }) => {
+    await page.goto('/');
+    await expect(page).toHaveTitle(/Scout Berlin/i);
+    await page.goto('/us');
+    await expect(page).toHaveTitle(/Scout USA/i);
+    await expect(page.getByTestId('market-switcher').filter({ visible: true }).first()).toHaveValue('us');
+  });
+
+  test('market switcher navigates between markets', async ({ page }) => {
+    await page.goto('/');
+    await page.getByTestId('market-switcher').filter({ visible: true }).first().selectOption('us');
+    await expect(page).toHaveURL(/\/us$/);
+    await expect(page).toHaveTitle(/Scout USA/i);
+  });
+});

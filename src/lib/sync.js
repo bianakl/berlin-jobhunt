@@ -15,7 +15,7 @@ export const SYNC_FIELDS = [
 
 // Until sql/2026-market-scoping.sql has run, scout_user_data has no `market`
 // column and its primary key is just (id). Every existing row is Berlin data,
-// so the Berlin build falls back to the legacy id-only queries when it sees
+// so Berlin falls back to the legacy id-only queries when it sees
 // that schema; this keeps sync working whichever of merge/migration lands
 // first. Other markets never fall back, so they can't touch Berlin's rows.
 // 42703 = undefined column, 42P10 = no unique constraint matching ON CONFLICT,
@@ -28,7 +28,7 @@ function canUseLegacySchema(error) {
 
 /**
  * Push full state snapshot to Supabase (upsert).
- * Scoped by (id, market) so the Berlin and US deployments never mix data
+ * Scoped by (id, market) so Berlin and US never mix data
  * for a shared account.
  * @param {string} userId
  * @param {object} data - keys matching SYNC_FIELDS
@@ -50,7 +50,7 @@ export async function pushToSupabase(userId, data) {
 }
 
 /**
- * Pull state from Supabase for the given user, scoped to this deployment's market.
+ * Pull state from Supabase for the given user, scoped to the active market.
  * Returns the data object or null if no row exists.
  * @param {string} userId
  */
