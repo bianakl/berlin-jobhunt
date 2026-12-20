@@ -412,7 +412,7 @@ export default function JobModal({ job, defaults = {}, companies, profile, onNee
 
                   <Field label={t('job_location_label')}>
                     <input
-                      placeholder={market.locationPlaceholder}
+                      placeholder={t('job_location_placeholder')}
                       value={form.location}
                       onChange={(e) => set('location', e.target.value)}
                       style={inputStyle}

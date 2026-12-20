@@ -1,3 +1,5 @@
+import market from '../config/market';
+
 export const translations = {
   en: {
     // ── Nav ──────────────────────────────────────────────────────
@@ -582,8 +584,14 @@ export const translations = {
   },
 };
 
+// Per-market wording (src/config/markets/*.js `copy`) wins over the shared
+// strings, for sentences where substituting {city} alone reads wrong
+// ("Moving to US", "Deine Berlin Jobsuche").
+const overrides = market.copy || {};
+
 export function t(lang, key, vars = {}) {
-  let str = translations[lang]?.[key] ?? translations.en[key] ?? key;
+  let str = overrides[lang]?.[key] ?? translations[lang]?.[key]
+    ?? overrides.en?.[key] ?? translations.en[key] ?? key;
   Object.entries(vars).forEach(([k, v]) => {
     str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), v);
   });

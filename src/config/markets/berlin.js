@@ -8,7 +8,14 @@ export default {
   currencySymbol: '€',
   currencyCode: 'EUR',
   defaultLocation: 'Berlin',
-  locationPlaceholder: 'Berlin (Hybrid)',
   preferredLocationsPlaceholder: 'Berlin, Remote',
   levelBossName: 'Berlin Boss',
+  // German needs the adjective form ("Berliner"), which {city} can't produce.
+  copy: {
+    de: {
+      dash_title: 'Deine Berliner Jobsuche',
+      companies_empty_desc: 'Füge Unternehmen manuell hinzu oder importiere eine kuratierte Liste mit 100+ Berliner Tech-Unternehmen.',
+      profile_market_desc: 'Basierend auf deinem CV und aktuellen Berliner PM-Marktdaten (Glassdoor, Levels.fyi, 2026)',
+    },
+  },
 };
