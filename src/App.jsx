@@ -293,7 +293,7 @@ export default function App() {
   const handleSyncRequest = async (email) => {
     const redirectTo = window.location.hostname === 'localhost'
       ? 'https://berlin-jobhunt.vercel.app'
-      : window.location.origin;
+      : window.location.origin + window.location.pathname;
     await supabase.auth.signInWithOtp({
       email,
       options: { emailRedirectTo: redirectTo },
